@@ -2,6 +2,7 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import { usersRouter } from "./routes/users.routes.ts";
 import { postsRouter } from "./routes/posts.routes.ts";
+import { commentsRouter } from "./routes/comments.routes.ts";
 
 interface ErrorWithCode {
   code?: string;
@@ -12,6 +13,7 @@ export const app = express();
 app.use(express.json());
 app.use("/users", usersRouter);
 app.use("/posts", postsRouter);
+app.use("/comments", commentsRouter);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ error: "Маршрут не найден" });
